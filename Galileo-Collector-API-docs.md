@@ -17,7 +17,7 @@ Each time you send an ALF record to the collector, it verifies the `service-toke
 Not providing this, or providing an invalid token, will result in either a `207 MIXED` response. See responses below for more information.
 
 ### Endpoints
-#### `GET /1.0.0/batch`
+#### `POST /1.0.0/batch`
 
 The `batch` endpoint allows for multiple ALF records to be sent at a single time. The size of the batch will depend on the amount of data you are sending with it, ALFs with full request bodies will be larger than ALFs without, for example. A good rule of thumb is
 
@@ -27,15 +27,15 @@ The `batch` endpoint allows for multiple ALF records to be sent at a single time
 
 - Between 20mb and 100mb of total data
 
-[`[ALF Object]`](https://github.com/Mashape/api-log-format)
+[`< ALF Object >`](https://github.com/Mashape/api-log-format)
 
 ##### Expected input
 
 ```
 [
-  [ALF Object],
-  [ALF Object],
-  [ALF Object],
+  < ALF Object >,
+  < ALF Object >,
+  < ALF Object >,
   ...
 ]
 ```
@@ -50,7 +50,7 @@ Valid ALFs: 100/100 saved
 ```
 ###### `207` - Partial failure
 
-If you get a `207` status, some of the ALF records were dropped. If you recieve a `200` or `207` response, do not try sending the entire batch again as a whole, as some records were saved properly. The `207` response can occur for a few different reasons:
+If you get a `207` status, some of the ALF records were dropped. If you recieve a `200` or `207` response, do not try sending the entire batch again as a whole, as the records were received properly. The `207` response can occur for a few different reasons:
 
 - Invalid Service Token
 
@@ -66,4 +66,4 @@ This happens when you send a record that doesn't match the ALF spec. Any validat
 
 ##### Special cases
 
-Sometimes the server will respond without a status code. Try sending the batch again after 30 seconds.
+If you lose conenction with the collector (the request times out, or errors out, or anything bad happens at the network level), then you won’t get an http code, and you’ll have to resend the data. Suggested retry is 30 seconds.
