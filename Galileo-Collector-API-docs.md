@@ -50,7 +50,7 @@ Valid ALFs: 100/100 saved
 ```
 ###### `207` - Partial failure
 
-If you get a `207` status, some of the ALF records were dropped. If you recieve a `200` or `207` response, do not try sending the entire batch again as a whole, as the records were received properly. The `207` response can occur for a few different reasons:
+If you get a `207` status, some of the ALF records were dropped. If you receive a `200` or `207` response, do not try sending the entire batch again as a whole, as the records were received properly. The `207` response can occur for a few different reasons:
 
 - Invalid Service Token
 
@@ -66,4 +66,4 @@ This happens when you send a record that doesn't match the ALF spec. Any validat
 
 ##### Special cases
 
-If you lose conenction with the collector (the request times out, or errors out, or anything bad happens at the network level), then you won’t get an http code, and you’ll have to resend the data. Suggested retry is 30 seconds.
+If you lose connection with the collector (the request times out, or errors out, or anything bad happens at the network level), then you won’t get an http code, and you’ll have to resend the data. Suggested retry is 30 seconds.
